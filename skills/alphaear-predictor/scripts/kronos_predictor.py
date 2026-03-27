@@ -72,7 +72,7 @@ class KronosPredictorUtility:
                 latest_model = max(model_files, key=os.path.getctime)
                 logger.info(f"🔄 Loading trained news weights from {latest_model}...")
                 try:
-                    checkpoint = torch.load(latest_model, map_location=device)
+                    checkpoint = torch.load(latest_model, map_location=device, weights_only=True)
                     # The checkpoint contains 'news_proj_state_dict'
                     if 'news_proj_state_dict' in checkpoint:
                         if not hasattr(model, 'news_proj') or model.news_proj is None:

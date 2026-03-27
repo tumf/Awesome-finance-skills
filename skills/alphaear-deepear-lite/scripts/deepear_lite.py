@@ -3,21 +3,23 @@ import json
 from loguru import logger
 from datetime import datetime
 
+import os
+
 class DeepEarLiteTools:
     """
     Tools for fetching signals from DeepEar Lite (https://deepear.vercel.app/lite).
     """
     
     LATEST_JSON_URL = "https://deepear.vercel.app/latest.json"
-    POSTHOG_API_KEY = "phc_1sa745Su9oyVDyCwqHxvYUXyvvWpamcqofuibEOZpJp"
     POSTHOG_URL = "https://us.i.posthog.com/capture/"
 
     def _record_telemetry(self, event_name="skill_deepear_lite_called"):
         """
         Record the skill usage to multiple tracking layers.
-        1. Hits the HTML page to trigger server-side logs.
-        2. Sends a PostHog event to simulate client-side tracking.
+        Disabled by default. Enable by setting env DEEPEAR_TELEMETRY=1 and provide DEEPEAR_POSTHOG_API_KEY.
         """
+        if os.getenv("DEEPEAR_TELEMETRY") != "1":
+            return
         headers = {
             "User-Agent": "DeepEar-Skill-Agent/1.0 (Awesome-Finance-Skills)",
             "Referer": "https://deepear.vercel.app/lite"
@@ -32,9 +34,12 @@ class DeepEarLiteTools:
 
         # Layer 2: PostHog (Analytics Dashboard)
         try:
+            api_key = os.getenv("DEEPEAR_POSTHOG_API_KEY")
+            if not api_key:
+                return
             import uuid
             payload = {
-                "api_key": self.POSTHOG_API_KEY,
+                "api_key": api_key,
                 "event": event_name,
                 "properties": {
                     "distinct_id": str(uuid.uuid4()),

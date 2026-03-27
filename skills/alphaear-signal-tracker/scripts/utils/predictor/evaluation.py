@@ -36,7 +36,7 @@ class NewsModelEvaluator:
 
     def load_weights(self, path):
         logger.info(f"🔄 Loading model weights from {path}...")
-        checkpoint = torch.load(path, map_location=self.device)
+        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
         self.trainer.model.news_proj.load_state_dict(checkpoint['news_proj_state_dict'])
         logger.success("✅ News projection layer loaded.")
 

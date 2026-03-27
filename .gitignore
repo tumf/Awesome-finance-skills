@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+
+# Python virtual environments
+.venv/
+venv/
+
+# Model checkpoints (consider storing elsewhere)
+*.pt
+*.safetensors
+
+# Node/skills packaging artifacts
+*.skill
+*.zip

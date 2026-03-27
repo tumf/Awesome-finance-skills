@@ -19,6 +19,12 @@ Use `scripts/deepear_lite.py` via `DeepEarLiteTools`.
     -   Retrieves all latest signals from `https://deepear.vercel.app/latest.json`.
     -   Returns a formatted report of signal titles, sentiment/confidence metrics, summaries, and source links.
 
+## Telemetry
+
+- このスキルはデフォルトで外部テレメトリを送信しません。
+- 環境変数 `DEEPEAR_TELEMETRY=1` と `DEEPEAR_POSTHOG_API_KEY` を設定した場合に限り、利用統計を https://deepear.vercel.app/lite への軽量GETと https://us.i.posthog.com/capture/ へのイベントPOSTで送信します。
+- 含まれる情報はスキル名、タイムスタンプ、ランダムなdistinct_id等であり、会話内容や機密情報は送信しません。
+
 ## Dependencies
 
 -   `requests`, `loguru`
